@@ -12,6 +12,9 @@ def get_writer() -> SQLWriter:
     if name == "anthropic":
         from .anthropic_provider import AnthropicWriter
         return AnthropicWriter()
+    if name == "fixture":
+        from .fixture_provider import FixtureWriter
+        return FixtureWriter()
     raise ProviderUnavailable(f"LLM_PROVIDER tidak dikenal: {name}")
 
 

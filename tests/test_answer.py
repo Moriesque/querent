@@ -11,7 +11,7 @@ def test_ranking_uses_first_row():
 def test_trend_finds_peak():
     out = shape("trend", ["bulan", "pesanan"], [["2026-07", 469], ["2026-08", 549], ["2026-09", 503]])
     assert out["layout"] == "trend"
-    assert "2026-08" in out["sub"]
+    assert "2026-08" in out["headline"]
 
 
 def test_single_needs_one_row():

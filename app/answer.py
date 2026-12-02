@@ -38,7 +38,7 @@ def shape(layout: str, columns: list[str], rows: list[list]) -> dict:
         points = [{"label": str(r[0]), "value": r[1], "display": _fmt(r[1]),
                    "pct": round(r[1] / hi * 100, 1)} for r in rows]
         lo = min(r[1] for r in rows)
-        return base | {"layout": "trend", "headline": f"{_fmt(lo)} sampai {_fmt(peak[1])}",
-                       "sub": f"puncak: {peak[0]} ({_fmt(peak[1])})", "points": points}
+        return base | {"layout": "trend", "headline": f"Puncak {peak[0]}: {_fmt(peak[1])}",
+                       "sub": f"rentang {_fmt(lo)} sampai {_fmt(peak[1])}", "points": points}
 
     return base | {"headline": f"{len(rows)} baris"}

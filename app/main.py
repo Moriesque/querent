@@ -15,6 +15,7 @@ app.add_middleware(
     allow_origins=config.CORS_ORIGINS,
     allow_methods=["GET", "POST"],
     allow_headers=["content-type"],
+    expose_headers=["Retry-After", "X-RateLimit-Limit-Hour", "X-RateLimit-Remaining-Hour", "X-RateLimit-Remaining-Day"],
 )
 
 
