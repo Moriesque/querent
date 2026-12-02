@@ -36,7 +36,7 @@ curl -X POST localhost:8000/ask -H 'content-type: application/json' \
    `ALTER ROLE reader PASSWORD '<new password>';`
 2. Use the transaction pooler connection strings (port 6543) for `DATABASE_URL` (postgres role)
    and `READER_DATABASE_URL` (reader role).
-3. Vercel: import the repo, add the environment variables, deploy. `vercel.json` routes all paths to FastAPI.
+3. Vercel: import the repo, add the environment variables, deploy. Vercel detects FastAPI in `app/main.py`.
 
 ## Tests
 
