@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
-from . import config, llm, ratelimit, sql_guard
+from . import answer, config, llm, ratelimit, sql_guard
 
 app = FastAPI(title="Querent", version="0.1.0")
 app.add_middleware(
@@ -69,12 +69,12 @@ def ask(body: Ask, request: Request):
                                 content={"error": verdict.reason, "retry_after_s": verdict.retry_after_s})
 
         sql = note = error = None
-        chart = "none"
+        layout, phrases = "table", []
         plan = None
         rows, columns = [], []
         try:
             plan = llm.get_writer().write(body.question)
-            sql, note, chart = plan.sql, plan.note, plan.chart
+            sql, note, layout, phrases = plan.sql, plan.note, plan.layout, plan.phrases
             if sql:
                 safe = sql_guard.check(sql, config.MAX_ROWS)
                 with config.connect(config.READER_DATABASE_URL) as ro:
@@ -99,6 +99,7 @@ def ask(body: Ask, request: Request):
         )
 
     return JSONResponse(headers=headers, status_code=200 if error is None else 422, content={
-        "question": body.question, "sql": sql, "note": note, "chart": chart,
+        "question": body.question, "sql": sql, "note": note, "phrases": phrases,
+        **answer.shape(layout, columns, rows),
         "columns": columns, "rows": rows, "error": error, "latency_ms": latency,
     })

@@ -32,5 +32,5 @@ class AnthropicWriter:
             raise Refused("Pertanyaan ini tidak bisa diproses")
         text = next(b.text for b in response.content if b.type == "text")
         data = json.loads(text)
-        return Plan(data["sql"], data["note"], data["chart"],
+        return Plan(data["sql"], data["note"], data["layout"], data["phrases"][:4],
                     response.usage.input_tokens, response.usage.output_tokens)

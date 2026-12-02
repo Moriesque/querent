@@ -21,16 +21,32 @@ Rules:
 - Give columns short readable aliases.
 - If the question cannot be answered from this schema, or is not about this data, set sql to null and explain why in `note`.
 - If the question is ambiguous, pick the most common business reading and state the assumption in `note`.
-- Write `note` in the same language as the question."""
+- Write `note` in the same language as the question.
+- Choose `layout` for the result shape:
+  ranking = one label column then one numeric column, sorted descending (top N comparisons);
+  trend = one time column (month or day, ascending) then one numeric column;
+  single = exactly one row of one or more numeric totals;
+  table = anything else (lists of records).
+- In `phrases`, map each key phrase of the question (its exact words) to the SQL fragment it produced.
+  2 to 4 phrases, in the order they appear in the question."""
 
 PLAN_SCHEMA = {
     "type": "object",
     "properties": {
         "sql": {"type": ["string", "null"]},
         "note": {"type": "string"},
-        "chart": {"type": "string", "enum": ["none", "bar", "line"]},
+        "layout": {"type": "string", "enum": ["ranking", "trend", "single", "table"]},
+        "phrases": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {"text": {"type": "string"}, "sql": {"type": "string"}},
+                "required": ["text", "sql"],
+                "additionalProperties": False,
+            },
+        },
     },
-    "required": ["sql", "note", "chart"],
+    "required": ["sql", "note", "layout", "phrases"],
     "additionalProperties": False,
 }
 
@@ -39,7 +55,8 @@ PLAN_SCHEMA = {
 class Plan:
     sql: str | None
     note: str
-    chart: str
+    layout: str
+    phrases: list[dict]
     input_tokens: int | None = None
     output_tokens: int | None = None
 
