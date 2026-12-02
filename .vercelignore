@@ -1,0 +1,7 @@
+.env
+.venv
+tests
+evals
+db
+docker-compose.yml
+Dockerfile
