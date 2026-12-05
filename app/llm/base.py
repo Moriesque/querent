@@ -8,6 +8,12 @@ Postgres schema `shop` (a fictional Indonesian online store, prices in rupiah):
 - shop.products(product_id, name, category, price)
 - shop.orders(order_id, customer_id -> customers, order_date, status in 'completed'|'cancelled'|'returned')
 - shop.order_items(order_id -> orders, product_id -> products, quantity, unit_price)
+- shop.regions(city -> customers.city, province, island in 'Jawa'|'Sumatera'|'Sulawesi'|'Bali')
+- shop.payments(order_id -> orders, method in 'QRIS'|'Virtual Account'|'E-Wallet'|'Kartu Kredit'|'COD', paid_at; null when cancelled)
+- shop.shipments(order_id -> orders, courier in 'JNE'|'J&T'|'SiCepat'|'AnterAja', shipped_on, delivered_on; delivery days = delivered_on - shipped_on)
+- shop.promotions(promo_id, code, name, discount_pct, starts_on, ends_on), e.g. 'Harbolnas 12.12', 'Ramadan Hemat'
+- shop.order_promotions(order_id -> orders, promo_id -> promotions)
+- shop.reviews(order_id, product_id -> products, rating 1 to 5)
 Revenue = sum(quantity * unit_price) over completed orders only, unless the user says otherwise.
 Data covers 2025-06-01 to 2026-11-23."""
 

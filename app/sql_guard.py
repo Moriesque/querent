@@ -2,7 +2,10 @@
 import sqlglot
 from sqlglot import exp
 
-ALLOWED_TABLES = {"customers", "products", "orders", "order_items"}
+ALLOWED_TABLES = {
+    "customers", "products", "orders", "order_items",
+    "regions", "payments", "shipments", "promotions", "order_promotions", "reviews",
+}
 
 
 class UnsafeSQL(ValueError):
