@@ -50,6 +50,7 @@ def limits():
         "global_per_day": config.GLOBAL_LIMIT_PER_DAY,
         "max_question_chars": config.MAX_QUESTION_CHARS,
         "max_rows": config.MAX_ROWS,
+        "mode": llm.mode(),
     }
 
 
