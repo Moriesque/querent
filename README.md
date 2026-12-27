@@ -14,8 +14,8 @@ Public demo limits: 5 questions per hour and 20 per day per visitor, 300 per day
 
 ## LLM provider
 
-The API talks to a small interface (`app/llm/base.py`). `LLM_PROVIDER=anthropic` is the default
-implementation. Another provider is one new module with a `write(question) -> Plan` method.
+The API talks to a small interface (`app/llm/base.py`). `AI_API_KEY` turns the model on
+(any endpoint that speaks the Anthropic Messages format, set with `AI_BASE_URL`). Another provider is one new module with a `write(question) -> Plan` method.
 
 ## Configuration
 

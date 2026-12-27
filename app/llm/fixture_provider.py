@@ -1,4 +1,4 @@
-"""Canned plans for local development and UI work without an API key. LLM_PROVIDER=fixture."""
+"""Canned plans for local development and UI work without an API key."""
 from .base import Plan, Refused
 
 PLANS = {
